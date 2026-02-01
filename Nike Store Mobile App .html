@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nike Store | New Styles</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        /* --- UTILITIES --- */
+        .hidden { display: none; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .text-center { text-align: center; }
+
+        /* --- MOBILE FRAME --- */
+        .mobile-frame {
+            width: 390px;
+            height: 844px;
+            background-color: #000000;
+            border-radius: 50px;
+            border: 8px solid #1f1f1f;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Notch */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 35px;
+            background-color: #1f1f1f;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .notch-camera {
+            width: 60px;
+            height: 16px;
+            background-color: #000;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Status Bar Time */
+        .status-bar {
+            position: absolute;
+            top: 12px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 28px;
+            z-index: 99;
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* --- HEADER & NAV --- */
+        .status-bar-spacer { height: 48px; flex-shrink: 0; }
+
+        .header {
+            padding: 8px 24px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 20;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(28, 28, 30, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .icon-btn:hover, .icon-btn:active {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05);
+        }
+
+        .brand-text {
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 14px;
+            background: linear-gradient(to right, #ffffff, #aaaaaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Cart Counter Badge */
+        .cart-counter {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            border: 2px solid #000;
+            padding: 0 4px;
+            z-index: 10;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .cart-counter.hidden {
+            opacity: 0;
+            transform: scale(0);
+        }
+        .cart-counter.pulse {
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- HERO TEXT --- */
+        .hero-section {
+            padding: 20px 24px;
+            position: relative;
+        }
+        .hero-title {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #c084fc, #db2777, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+        .gradient-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, #c084fc, #db2777, #f97316);
+            border-radius: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* --- CAROUSEL CONTAINER --- */
+        .carousel-wrapper {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            width: 280px; /* Exact width of one card */
+            margin: 0 auto;
+            display: flex;
+            gap: 0; /* Items abut */
+            overflow-x: auto;
+            padding: 32px 0;
+            scroll-snap-type: x mandatory;
+            align-items: center;
+            z-index: 10;
+            /* Hide Scrollbar */
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+
+        /* Carousel Scroll Indicator */
+        .scroll-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+            z-index: 15;
+        }
+        .indicator-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .indicator-dot.active {
+            background-color: rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        /* Swipe Hint */
+        .swipe-hint {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 12px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 5;
+            animation: fadeInOut 3s infinite;
+        }
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* --- PRODUCT CARD (3D LOGIC) --- */
+        .product-card {
+            position: relative;
+            width: 280px;
+            height: 400px;
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            perspective: 1000px;
+
+            /* Scroll Driven Animation */
+            animation: scale-on-scroll linear both;
+            animation-timeline: view(inline);
+        }
+
+        @keyframes scale-on-scroll {
+            0% { transform: scale(0.85); opacity: 0.5; filter: blur(2px); }
+            50% { transform: scale(1); opacity: 1; filter: blur(0px); }
+            100% { transform: scale(0.85); opacity: 0.5; filter: blur(2px); }
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        /* Trigger Logic */
+        .flip-checkbox:checked + .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Disable front interaction when flipped */
+        .flip-checkbox:checked + .flip-card-inner .front-trigger {
+            pointer-events: none;
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        /* FRONT FACE */
+        .card-front {
+            background-color: #1c1c1e;
+        }
+
+        .front-trigger {
+            position: absolute;
+            inset: 0;
+            z-index: 30;
+            cursor: pointer;
+        }
+
+        .image-area {
+            height: 60%;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #1c1c1e, transparent 40%, transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .brand-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 20;
+            padding: 4px 12px;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Stock Indicator */
+        .stock-indicator {
+            position: absolute;
+            top: 16px;
+            left: 80px;
+            z-index: 20;
+            padding: 4px 8px;
+            background-color: rgba(34, 197, 94, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 999px;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            font-size: 9px;
+            font-weight: 700;
+            color: #22c55e;
+        }
+        .stock-low {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 40;
+            width: 34px;
+            height: 34px;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .heart-btn.active {
+            color: #ef4444;
+            background-color: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+            transform: scale(1.1);
+        }
+        .heart-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .front-content {
+            height: 40%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .glow-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            opacity: 0.8;
+            filter: blur(2px);
+            transition: all 0.3s ease;
+        }
+
+        /* Quick View Overlay */
+        .quick-view-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            border-radius: 30px;
+        }
+        .quick-view-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .quick-view-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+        .close-quick-view {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 20px;
+        }
+
+        /* BACK FACE */
+        .card-back {
+            background-color: #2c2c2e;
+            transform: rotateY(180deg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 50;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+        .close-btn:hover, .close-btn:active {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .details-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            padding-right: 48px;
+        }
+
+        .details-desc {
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* Color Variants */
+        .color-variants {
+            margin-bottom: 20px;
+        }
+        .color-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .color-options {
+            display: flex;
+            gap: 8px;
+        }
+        .color-option {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+        .color-option.active {
+            border-color: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Size Selection */
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+        }
+
+        .size-option {
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .size-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* Checked Size State */
+        .size-radio:checked + .size-label {
+            background-color: white;
+            color: black;
+            border-color: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Cart Button Logic */
+        .cart-container {
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            position: relative;
+            overflow: hidden;
+
+            /* Default Disabled State */
+            background-color: #3a3a3c;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .cart-btn-text-add { display: none; }
+        .cart-btn-text-select { display: inline; }
+
+        /* Button active state */
+        .card-back:has(.size-radio:checked) .cart-btn {
+            background: linear-gradient(to right, #ffffff, #f0f0f0);
+            color: black;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(255, 255, 255, 0.1);
+        }
+
+        .card-back:has(.size-radio:checked) .cart-btn:active {
+            transform: scale(0.98);
+        }
+
+        .card-back:has(.size-radio:checked) .cart-btn-text-add { display: inline; }
+        .card-back:has(.size-radio:checked) .cart-btn-text-select { display: none; }
+
+        .cart-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+        .cart-btn:hover::after {
+            left: 100%;
+        }
+
+        /* --- BOTTOM NAV --- */
+        .bottom-nav {
+            height: 80px;
+            background-color: rgba(28, 28, 30, 0.9);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-around;
+            padding-bottom: 8px;
+            align-items: center;
+            z-index: 30;
+        }
+
+        .nav-item {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-item.active { 
+            color: white; 
+            transform: translateY(-5px);
+        }
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        .nav-text { font-size: 10px; font-weight: 500; }
+
+        /* Home Indicator */
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 128px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(28, 28, 30, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.success { border-left: 4px solid #22c55e; }
+        .toast.info { border-left: 4px solid #3b82f6; }
+        .toast i { font-size: 16px; }
+        .toast.success i { color: #22c55e; }
+        .toast.info i { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <div class="mobile-frame">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="flex items-center gap-1">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi ml-1"></i>
+                <i class="fas fa-battery-full ml-1"></i>
+            </div>
+        </div>
+
+        <!-- Notch -->
+        <div class="notch">
+            <div class="notch-camera"></div>
+        </div>
+
+        <div class="status-bar-spacer"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <button class="icon-btn" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="brand-text">Nike Store</div>
+            <button class="icon-btn relative" id="cart-btn">
+                <i class="fas fa-shopping-bag"></i>
+                <div class="cart-counter hidden" id="cart-counter">0</div>
+            </button>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero-section">
+            <h1 class="hero-title">
+                Discover <br/>
+                <span class="gradient-text">New Styles</span>
+            </h1>
+            <p class="hero-subtitle">Limited edition drops • Free shipping over $100</p>
+        </div>
+
+        <!-- Swipe Hint -->
+        <div class="swipe-hint">
+            <i class="fas fa-arrows-left-right"></i>
+            <span>Swipe to explore</span>
+        </div>
+
+        <!-- Carousel -->
+        <div class="carousel-wrapper">
+            <div class="carousel-track" id="carousel-track">
+                <!-- Product 1 -->
+                <div class="product-card group">
+                    <input type="checkbox" id="product-1" class="hidden flip-checkbox">
+                    <div class="flip-card-inner">
+                        <div class="card-face card-front">
+                            <label for="product-1" class="front-trigger"></label>
+                            <div class="image-area" data-product="1">
+                                <div class="image-overlay"></div>
+                                <div class="brand-tag">Nike</div>
+                                <div class="stock-indicator">In Stock</div>
+                                <button class="heart-btn" data-product="1">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1000" class="product-img" alt="Lumina X1">
+                            </div>
+                            <div class="front-content">
+                                <div>
+                                    <div class="flex justify-between items-center" style="margin-bottom: 4px;">
+                                        <div>
+                                            <h3 style="font-size: 20px; font-weight: 700;">Lumina X1</h3>
+                                            <p style="font-size: 12px; color: #9ca3af; text-transform: uppercase; margin-top: 4px; font-weight: 500;">Pro Running</p>
+                                        </div>
+                                        <div class="flex items-center" style="gap: 4px; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 8px;">
+                                            <i class="fas fa-star" style="color: #facc15; font-size: 10px;"></i>
+                                            <span style="font-size: 12px; font-weight: 700;">4.8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span style="font-size: 24px; font-weight: 700;">$189.00</span>
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: white; color: black; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 15px -3px rgba(255,255,255,0.2);">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                </div>
+                                <div class="glow-bar" style="background-color: #ef4444;"></div>
+                            </div>
+                            
+                            <!-- Quick View Overlay -->
+                            <div class="quick-view-overlay" data-product="1">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=1000" class="quick-view-img" alt="Lumina X1">
+                                <div class="close-quick-view" data-product="1">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-face card-back">
+                            <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;">Details</span>
+                                <label for="product-1" class="close-btn">
+                                    <i class="fas fa-times"></i>
+                                </label>
+                            </div>
+                            <h3 class="details-title">Lumina X1</h3>
+                            <p class="details-desc">Engineered for marathon distances with our proprietary energy-return foam. Lightweight yet durable construction.</p>
+
+                            <!-- Color Variants -->
+                            <div class="color-variants">
+                                <span class="color-label">Color</span>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background-color: #ef4444;" data-color="Red"></div>
+                                    <div class="color-option" style="background-color: #1f2937;" data-color="Black"></div>
+                                    <div class="color-option" style="background-color: #3b82f6;" data-color="Blue"></div>
+                                    <div class="color-option" style="background-color: #22c55e;" data-color="Green"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span style="font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 8px;">Select Size (US)</span>
+                                <div class="size-grid">
+                                    <div class="size-option"><input type="radio" name="size-p1" id="p1-s7" class="hidden size-radio"><label for="p1-s7" class="size-label">7</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p1" id="p1-s8" class="hidden size-radio"><label for="p1-s8" class="size-label">8</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p1" id="p1-s9" class="hidden size-radio"><label for="p1-s9" class="size-label">9</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p1" id="p1-s10" class="hidden size-radio"><label for="p1-s10" class="size-label">10</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p1" id="p1-s11" class="hidden size-radio"><label for="p1-s11" class="size-label">11</label></div>
+                                </div>
+                            </div>
+
+                            <div class="cart-container">
+                                <button class="cart-btn" data-product="1">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span class="cart-btn-text-select">Select Size</span>
+                                    <span class="cart-btn-text-add">Add to Cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card group">
+                    <input type="checkbox" id="product-2" class="hidden flip-checkbox">
+                    <div class="flip-card-inner">
+                        <div class="card-face card-front">
+                            <label for="product-2" class="front-trigger"></label>
+                            <div class="image-area" data-product="2">
+                                <div class="image-overlay"></div>
+                                <div class="brand-tag">Nike</div>
+                                <div class="stock-indicator stock-low">Low Stock</div>
+                                <button class="heart-btn" data-product="2">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=1000" class="product-img" alt="Air Flow Pro">
+                            </div>
+                            <div class="front-content">
+                                <div>
+                                    <div class="flex justify-between items-center" style="margin-bottom: 4px;">
+                                        <div>
+                                            <h3 style="font-size: 20px; font-weight: 700;">Air Flow Pro</h3>
+                                            <p style="font-size: 12px; color: #9ca3af; text-transform: uppercase; margin-top: 4px; font-weight: 500;">Urban Comfort</p>
+                                        </div>
+                                        <div class="flex items-center" style="gap: 4px; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 8px;">
+                                            <i class="fas fa-star" style="color: #facc15; font-size: 10px;"></i>
+                                            <span style="font-size: 12px; font-weight: 700;">4.6</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span style="font-size: 24px; font-weight: 700;">$145.00</span>
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: white; color: black; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 15px -3px rgba(255,255,255,0.2);">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                </div>
+                                <div class="glow-bar" style="background-color: #22c55e;"></div>
+                            </div>
+                            
+                            <!-- Quick View Overlay -->
+                            <div class="quick-view-overlay" data-product="2">
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=1000" class="quick-view-img" alt="Air Flow Pro">
+                                <div class="close-quick-view" data-product="2">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-face card-back">
+                            <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;">Details</span>
+                                <label for="product-2" class="close-btn">
+                                    <i class="fas fa-times"></i>
+                                </label>
+                            </div>
+                            <h3 class="details-title">Air Flow Pro</h3>
+                            <p class="details-desc">Breathable mesh construction meets urban style. Perfect for the daily commute with enhanced comfort technology.</p>
+
+                            <!-- Color Variants -->
+                            <div class="color-variants">
+                                <span class="color-label">Color</span>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background-color: #22c55e;" data-color="Green"></div>
+                                    <div class="color-option" style="background-color: #6b7280;" data-color="Gray"></div>
+                                    <div class="color-option" style="background-color: #000000;" data-color="Black"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span style="font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 8px;">Select Size (US)</span>
+                                <div class="size-grid">
+                                    <div class="size-option"><input type="radio" name="size-p2" id="p2-s8" class="hidden size-radio"><label for="p2-s8" class="size-label">8</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p2" id="p2-s9" class="hidden size-radio"><label for="p2-s9" class="size-label">9</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p2" id="p2-s10" class="hidden size-radio"><label for="p2-s10" class="size-label">10</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p2" id="p2-s11" class="hidden size-radio"><label for="p2-s11" class="size-label">11</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p2" id="p2-s12" class="hidden size-radio"><label for="p2-s12" class="size-label">12</label></div>
+                                </div>
+                            </div>
+
+                            <div class="cart-container">
+                                <button class="cart-btn" data-product="2">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span class="cart-btn-text-select">Select Size</span>
+                                    <span class="cart-btn-text-add">Add to Cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card group">
+                    <input type="checkbox" id="product-3" class="hidden flip-checkbox">
+                    <div class="flip-card-inner">
+                        <div class="card-face card-front">
+                            <label for="product-3" class="front-trigger"></label>
+                            <div class="image-area" data-product="3">
+                                <div class="image-overlay"></div>
+                                <div class="brand-tag">Nike</div>
+                                <div class="stock-indicator">In Stock</div>
+                                <button class="heart-btn" data-product="3">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&q=80&w=1000" class="product-img" alt="Court Vision">
+                            </div>
+                            <div class="front-content">
+                                <div>
+                                    <div class="flex justify-between items-center" style="margin-bottom: 4px;">
+                                        <div>
+                                            <h3 style="font-size: 20px; font-weight: 700;">Court Vision</h3>
+                                            <p style="font-size: 12px; color: #9ca3af; text-transform: uppercase; margin-top: 4px; font-weight: 500;">Basketball</p>
+                                        </div>
+                                        <div class="flex items-center" style="gap: 4px; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 8px;">
+                                            <i class="fas fa-star" style="color: #facc15; font-size: 10px;"></i>
+                                            <span style="font-size: 12px; font-weight: 700;">4.9</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span style="font-size: 24px; font-weight: 700;">$210.00</span>
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: white; color: black; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 15px -3px rgba(255,255,255,0.2);">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </div>
+                                </div>
+                                <div class="glow-bar" style="background-color: #3b82f6;"></div>
+                            </div>
+                            
+                            <!-- Quick View Overlay -->
+                            <div class="quick-view-overlay" data-product="3">
+                                <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&q=80&w=1000" class="quick-view-img" alt="Court Vision">
+                                <div class="close-quick-view" data-product="3">
+                                    <i class="fas fa-times"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-face card-back">
+                            <div class="flex justify-between items-center" style="margin-bottom: 16px;">
+                                <span style="font-size: 14px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em;">Details</span>
+                                <label for="product-3" class="close-btn">
+                                    <i class="fas fa-times"></i>
+                                </label>
+                            </div>
+                            <h3 class="details-title">Court Vision</h3>
+                            <p class="details-desc">Maximum ankle support and grip for the hardwood. Dominate the court with enhanced stability and responsive cushioning.</p>
+
+                            <!-- Color Variants -->
+                            <div class="color-variants">
+                                <span class="color-label">Color</span>
+                                <div class="color-options">
+                                    <div class="color-option active" style="background-color: #3b82f6;" data-color="Blue"></div>
+                                    <div class="color-option" style="background-color: #ef4444;" data-color="Red"></div>
+                                    <div class="color-option" style="background-color: #ffffff; border: 1px solid #ccc;" data-color="White"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span style="font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 8px;">Select Size (US)</span>
+                                <div class="size-grid">
+                                    <div class="size-option"><input type="radio" name="size-p3" id="p3-s9" class="hidden size-radio"><label for="p3-s9" class="size-label">9</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p3" id="p3-s10" class="hidden size-radio"><label for="p3-s10" class="size-label">10</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p3" id="p3-s11" class="hidden size-radio"><label for="p3-s11" class="size-label">11</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p3" id="p3-s12" class="hidden size-radio"><label for="p3-s12" class="size-label">12</label></div>
+                                    <div class="size-option"><input type="radio" name="size-p3" id="p3-s13" class="hidden size-radio"><label for="p3-s13" class="size-label">13</label></div>
+                                </div>
+                            </div>
+
+                            <div class="cart-container">
+                                <button class="cart-btn" data-product="3">
+                                    <i class="fas fa-shopping-bag"></i>
+                                    <span class="cart-btn-text-select">Select Size</span>
+                                    <span class="cart-btn-text-add">Add to Cart</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carousel Indicator -->
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="indicator-dot active"></div>
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot"></div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div class="toast hidden" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">Product added to cart</span>
+        </div>
+
+        <!-- Bottom Nav -->
+        <div class="bottom-nav">
+            <button class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span class="nav-text">Home</span>
+            </button>
+            <button class="nav-item" id="saved-btn">
+                <i class="far fa-heart"></i>
+                <span class="nav-text">Saved</span>
+            </button>
+            <button class="nav-item">
+                <i class="far fa-bell"></i>
+                <span class="nav-text">Alerts</span>
+            </button>
+            <button class="nav-item">
+                <i class="far fa-user"></i>
+                <span class="nav-text">Profile</span>
+            </button>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+
+    <script>
+        // Initialize variables
+        let cartCount = 0;
+        let savedItems = 0;
+        const cartCounter = document.getElementById('cart-counter');
+        const cartBtn = document.getElementById('cart-btn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const savedBtn = document.getElementById('saved-btn');
+        const carouselTrack = document.getElementById('carousel-track');
+        const scrollIndicator = document.getElementById('scroll-indicator');
+        const indicatorDots = document.querySelectorAll('.indicator-dot');
+
+        // Update cart counter display
+        function updateCartCounter() {
+            cartCounter.textContent = cartCount;
+            if (cartCount > 0) {
+                cartCounter.classList.remove('hidden');
+                cartCounter.classList.add('pulse');
+                setTimeout(() => cartCounter.classList.remove('pulse'), 500);
+            } else {
+                cartCounter.classList.add('hidden');
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Heart button functionality (wishlist)
+        document.querySelectorAll('.heart-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const productId = this.getAttribute('data-product');
+                const icon = this.querySelector('i');
+                
+                if (this.classList.contains('active')) {
+                    // Remove from wishlist
+                    this.classList.remove('active');
+                    icon.className = 'far fa-heart';
+                    savedItems--;
+                    showToast('Removed from wishlist', 'info');
+                } else {
+                    // Add to wishlist
+                    this.classList.add('active');
+                    icon.className = 'fas fa-heart';
+                    savedItems++;
+                    showToast('Added to wishlist', 'success');
+                }
+                
+                // Update saved button if needed
+                if (savedBtn) {
+                    const savedIcon = savedBtn.querySelector('i');
+                    if (savedItems > 0) {
+                        savedIcon.className = 'fas fa-heart';
+                    } else {
+                        savedIcon.className = 'far fa-heart';
+                    }
+                }
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.cart-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Check if size is selected (button is enabled)
+                if (!this.style.backgroundColor || this.style.backgroundColor === 'rgb(58, 58, 60)') {
+                    return; // Size not selected, do nothing
+                }
+                
+                const productId = this.getAttribute('data-product');
+                cartCount++;
+                updateCartCounter();
+                
+                // Get product name
+                const productName = this.closest('.card-back').querySelector('.details-title').textContent;
+                
+                showToast(`${productName} added to cart`, 'success');
+                
+                // Close the flip card after adding to cart
+                const flipCheckbox = this.closest('.product-card').querySelector('.flip-checkbox');
+                if (flipCheckbox) {
+                    flipCheckbox.checked = false;
+                }
+            });
+        });
+
+        // Color selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const container = this.closest('.color-options');
+                container.querySelectorAll('.color-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Update glow bar color based on selected color
+                const color = this.getAttribute('data-color');
+                const glowBar = this.closest('.card-back').previousElementSibling.querySelector('.glow-bar');
+                
+                // Map color names to hex values
+                const colorMap = {
+                    'Red': '#ef4444',
+                    'Black': '#1f2937',
+                    'Blue': '#3b82f6',
+                    'Green': '#22c55e',
+                    'Gray': '#6b7280',
+                    'White': '#f3f4f6'
+                };
+                
+                if (colorMap[color]) {
+                    glowBar.style.backgroundColor = colorMap[color];
+                }
+            });
+        });
+
+        // Quick view functionality
+        document.querySelectorAll('.image-area').forEach(area => {
+            area.addEventListener('click', function(e) {
+                // Don't trigger if clicking on heart button
+                if (e.target.closest('.heart-btn')) return;
+                
+                const productId = this.getAttribute('data-product');
+                const quickView = this.querySelector('.quick-view-overlay');
+                if (quickView) {
+                    quickView.classList.add('active');
+                }
+            });
+        });
+
+        // Close quick view
+        document.querySelectorAll('.close-quick-view').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const productId = this.getAttribute('data-product');
+                const quickView = this.closest('.quick-view-overlay');
+                if (quickView) {
+                    quickView.classList.remove('active');
+                }
+            });
+        });
+
+        // Close quick view when clicking outside image
+        document.querySelectorAll('.quick-view-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Carousel scroll indicator
+        if (carouselTrack) {
+            carouselTrack.addEventListener('scroll', function() {
+                const scrollPercentage = this.scrollLeft / (this.scrollWidth - this.clientWidth);
+                const activeIndex = Math.round(scrollPercentage * (indicatorDots.length - 1));
+                
+                indicatorDots.forEach((dot, index) => {
+                    if (index === activeIndex) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // Menu button functionality
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            showToast('Menu feature coming soon', 'info');
+        });
+
+        // Cart button functionality
+        cartBtn.addEventListener('click', function() {
+            if (cartCount > 0) {
+                showToast(`You have ${cartCount} item${cartCount > 1 ? 's' : ''} in your cart`, 'info');
+            } else {
+                showToast('Your cart is empty', 'info');
+            }
+        });
+
+        // Saved button functionality
+        savedBtn.addEventListener('click', function() {
+            if (savedItems > 0) {
+                showToast(`You have ${savedItems} saved item${savedItems > 1 ? 's' : ''}`, 'info');
+            } else {
+                showToast('No saved items yet', 'info');
+            }
+        });
+
+        // Bottom nav interactions
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Show appropriate toast
+                const text = this.querySelector('.nav-text').textContent;
+                if (text !== 'Home') {
+                    showToast(`${text} feature coming soon`, 'info');
+                }
+            });
+        });
+
+        // Initialize with one item in cart for demo
+        setTimeout(() => {
+            cartCount = 1;
+            updateCartCounter();
+        }, 1000);
+    </script>
+</body>
+</html>
